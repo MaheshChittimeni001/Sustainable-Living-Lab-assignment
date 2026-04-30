@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SL2 - Role-Based Learning Platform</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Login Page -->
+        <div id="login-page" class="page">
+            <div class="container">
+                <h1>SL2 Learning Platform</h1>
+                <div class="tabs">
+                    <button class="tab active" onclick="showLogin()">Login</button>
+                    <button class="tab" onclick="showSignup()">Sign Up</button>
+                </div>
+                
+                <div id="login-form">
+                    <input type="email" id="login-email" placeholder="Email" required>
+                    <input type="password" id="login-password" placeholder="Password" required>
+                    <button onclick="login()">Login</button>
+                </div>
+                
+                <div id="signup-form" style="display:none">
+                    <input type="text" id="signup-name" placeholder="Full Name" required>
+                    <input type="email" id="signup-email" placeholder="Email" required>
+                    <input type="password" id="signup-password" placeholder="Password" required>
+                    <select id="signup-role" required>
+                        <option value="">Select Role</option>
+                        <option value="STUDENT">Student</option>
+                        <option value="TRAINER">Trainer</option>
+                        <option value="INSTITUTION">Institution</option>
+                        <option value="PROGRAMME_MANAGER">Programme Manager</option>
+                        <option value="MONITORING_OFFICER">Monitoring Officer</option>
+                    </select>
+                    <button onclick="signup()">Sign Up</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Student Dashboard -->
+        <div id="student-dashboard" class="page dashboard" style="display:none">
+            <nav>
+                <span>Student Dashboard</span>
+                <button onclick="logout()">Logout</button>
+            </nav>
+            <div class="content">
+                <h2>My Sessions</h2>
+                <div id="student-sessions"></div>
+                
+                <h2>Mark Attendance</h2>
+                <div class="form-group">
+                    <select id="student-session-select">
+                        <option value="">Select Session</option>
+                    </select>
+                    <button onclick="studentMarkAttendance()">Mark Present</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Trainer Dashboard -->
+        <div id="trainer-dashboard" class="page dashboard" style="display:none">
+            <nav>
+                <span>Trainer Dashboard</span>
+                <button onclick="logout()">Logout</button>
+            </nav>
+            <div class="content">
+                <h2>Create Session</h2>
+                <div class="form-group">
+                    <input type="text" id="session-title" placeholder="Session Title">
+                    <input type="date" id="session-date">
+                    <input type="time" id="session-start">
+                    <input type="time" id="session-end">
+                    <select id="session-batch">
+                        <option value="">Select Batch</option>
+                    </select>
+                    <button onclick="createSession()">Create Session</button>
+                </div>
+                
+                <h2>My Sessions</h2>
+                <div id="trainer-sessions"></div>
+                
+                <h2>Session Attendance</h2>
+                <div class="form-group">
+                    <select id="trainer-session-select">
+                        <option value="">Select Session</option>
+                    </select>
+                    <button onclick="trainerViewAttendance()">View Attendance</button>
+                </div>
+                <div id="trainer-attendance-list"></div>
+                
+                <h2>Generate Invite Link</h2>
+                <div class="form-group">
+                    <select id="invite-batch-select">
+                        <option value="">Select Batch</option>
+                    </select>
+                    <button onclick="generateInviteLink()">Generate Invite Link</button>
+                </div>
+                <div id="invite-link-result"></div>
+            </div>
+        </div>
+        
+        <!-- Institution Dashboard -->
+        <div id="institution-dashboard" class="page dashboard" style="display:none">
+            <nav>
+                <span>Institution Dashboard</span>
+                <button onclick="logout()">Logout</button>
+            </nav>
+            <div class="content">
+                <h2>Batches</h2>
+                <div id="institution-batches"></div>
+                
+                <h2>Trainers</h2>
+                <div id="institution-trainers"></div>
+                
+                <h2>Attendance Summary</h2>
+                <div id="institution-summary"></div>
+            </div>
+        </div>
+        
+        <!-- Programme Manager Dashboard -->
+        <div id="pm-dashboard" class="page dashboard" style="display:none">
+            <nav>
+                <span>Programme Manager Dashboard</span>
+                <button onclick="logout()">Logout</button>
+            </nav>
+            <div class="content">
+                <h2>All Institutions</h2>
+                <div id="pm-institutions"></div>
+                
+                <h2>Attendance Summary by Institution</h2>
+                <div id="pm-summaries"></div>
+            </div>
+        </div>
+        
+        <!-- Monitoring Officer Dashboard -->
+        <div id="monitoring-dashboard" class="page dashboard" style="display:none">
+            <nav>
+                <span>Monitoring Officer Dashboard (Read-Only)</span>
+                <button onclick="logout()">Logout</button>
+            </nav>
+            <div class="content">
+                <h2>Programme-Wide Attendance</h2>
+                <div id="monitoring-summary"></div>
+                
+                <div class="alert">
+                    Note: This is a read-only dashboard. You cannot create, edit, or delete any data.
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
